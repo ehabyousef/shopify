@@ -92,11 +92,11 @@
             "vertical_alignment_flex_direction_column": "flex-end",
             "gap": 4,
             "background_color": "",
-            "toggle_overlay": false,
+            "toggle_overlay": true,
             "overlay_color": "#00000026",
             "overlay_style": "solid",
             "gradient_direction": "to top",
-            "padding-block-start": 18,
+            "padding-block-start": 42,
             "padding-block-end": 32,
             "padding-inline-start": 48,
             "padding-inline-end": 48
