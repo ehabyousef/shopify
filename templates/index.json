@@ -271,7 +271,7 @@
         "group_riNF87"
       ],
       "custom_css": [
-        ".editorial-collection__item-2{grid-column: 2 / span 5; grid-row: 8 / span 5;}"
+        ".editorial-collection__item-2 {grid-column: 2 / span 5; grid-row: 8 / span 5;}"
       ],
       "name": "t:names.collections_editorial",
       "settings": {
