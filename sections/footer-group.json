@@ -302,7 +302,7 @@
         "pixel_height_mobile": 120,
         "section_width": "page-width",
         "alignment_horizontal": "center",
-        "background_color": "{{ settings.color_palette.color1 }}",
+        "background_color": "",
         "padding-block-start": 72,
         "padding-block-end": 48
       }
