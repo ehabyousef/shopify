@@ -42,7 +42,6 @@
       "block_order": [
         "text_tzGazA"
       ],
-      "disabled": true,
       "settings": {
         "media_type_1": "image",
         "image_1": "shopify://shop_images/shozek.jpg",
@@ -231,6 +230,7 @@
         "slide_4MtDci",
         "slide_XDcVch"
       ],
+      "disabled": true,
       "name": "t:names.slideshow_full_frame",
       "settings": {
         "display_mode": "full_frame",
