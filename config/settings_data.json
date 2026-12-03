@@ -100,10 +100,10 @@
       }
     },
     "color_palette": {
-      "background": "#E8E5DC",
+      "background": "#F3F3F3",
       "foreground": "#383838",
-      "color1": "#8C001A",
-      "color2": "#85847B"
+      "color1": "#8c001a",
+      "color2": "#85847b"
     }
   },
   "presets": {
