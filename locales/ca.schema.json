@@ -246,6 +246,7 @@
     "show_physical_stores_help": "Mostra també les ubicacions marcades com a aparador físic que tenen el producte en estoc, encara que no ofereixin recollida."
   },
   "names": {
+    "collection_slider": "Collection slider",
     "column": "Columna",
     "product_title": "Nom del producte",
     "custom_liquid": "Liquid personalitzat",
@@ -690,6 +691,10 @@
     "below_media": "Sota els elements multimèdia"
   },
   "settings": {
+    "arrow_background": "Arrow background",
+    "arrow_color": "Arrow color",
+    "arrows_always_visible": "Always show arrows",
+    "show_arrow": "Show arrow",
     "accordion": "Acordió",
     "account": "Compte",
     "actions_display_style": "Estil del menú",

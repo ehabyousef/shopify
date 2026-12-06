@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "collection_slider": "Collection slider",
     "404": "404",
     "custom_section": "Özel bölüm",
     "icon": "Simge",
@@ -171,6 +172,10 @@
     "disclosures": "Bildirimler"
   },
   "settings": {
+    "arrow_background": "Arrow background",
+    "arrow_color": "Arrow color",
+    "arrows_always_visible": "Always show arrows",
+    "show_arrow": "Show arrow",
     "autoplay": "Otomatik oynatma",
     "background": "Arka plan",
     "border_radius": "Köşe yarıçapı",

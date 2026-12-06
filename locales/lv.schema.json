@@ -246,6 +246,7 @@
     "show_physical_stores_help": "Rādīt arī tās atrašanās vietas, kas atzīmētas kā fizisks veikals un kurās produkts ir krājumā, pat ja tajās netiek piedāvāta saņemšana."
   },
   "names": {
+    "collection_slider": "Collection slider",
     "column": "Sleja",
     "product_title": "Produkta nosaukums",
     "custom_liquid": "Pielāgots Liquid",
@@ -690,6 +691,10 @@
     "below_media": "Zem multivides"
   },
   "settings": {
+    "arrow_background": "Arrow background",
+    "arrow_color": "Arrow color",
+    "arrows_always_visible": "Always show arrows",
+    "show_arrow": "Show arrow",
     "accordion": "Izplešams saraksts",
     "account": "Konts",
     "actions_display_style": "Izvēlnes stils",

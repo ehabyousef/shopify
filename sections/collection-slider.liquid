@@ -1,0 +1,405 @@
+{% comment %}
+  Section contract: Collection slider.
+  Renders a reusable horizontal carousel of collection cards with portrait media,
+  centered titles, and configurable overlay navigation arrows.
+  @example
+  Add via Theme Editor ("Collection slider") or in a JSON template and assign a collection_list.
+{% endcomment %}
+
+{% liquid
+  if section.settings.collection_list != blank
+    assign section_collections = section.settings.collection_list
+    assign max_items = section.settings.collection_list.count
+  else
+    assign max_items = section.settings.columns | plus: 2
+    assign section_collections = ''
+    for i in (1..max_items)
+      assign section_collections = section_collections | append: ', '
+    endfor
+    assign section_collections = section_collections | split: ','
+  endif
+
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  assign columns = section.settings.columns | default: 4
+  assign columns_gap = section.settings.columns_gap | default: 16
+  assign mobile_card_size = section.settings.mobile_card_size | default: '60cqw'
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+
+<div
+  class="
+    section
+    section--{{ section.settings.section_width }}
+    {% if section.settings.background_color != blank %}color-custom-{{ section.id }}{% endif %}
+    section-resource-list
+    collection-slider
+    {% if section.settings.arrows_always_visible %}collection-slider--arrows-visible{% endif %}
+    spacing-style
+    gap-style
+  "
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    {% render 'gap-style', value: section.settings.gap %}
+    {% if section.settings.arrow_color != blank %}
+      --collection-slider-arrow-color: {{ section.settings.arrow_color }};
+    {% endif %}
+    {% if section.settings.arrow_background != blank %}
+      --collection-slider-arrow-bg: {{ section.settings.arrow_background }};
+    {% endif %}
+  "
+  data-testid="collection-slider"
+>
+  <div class="section-resource-list__content">
+    {%- content_for 'blocks' -%}
+  </div>
+
+  {% capture list_items %}
+    {% for collection in section_collections limit: max_items %}
+      <div class="resource-list__item">
+        {% content_for 'block', type: '_collection-card', id: 'static-collection-card', closest.collection: collection %}
+      </div>
+      {% unless forloop.last %}
+        <!--@list/split-->
+      {% endunless %}
+    {% endfor %}
+  {% endcapture %}
+
+  {% liquid
+    assign list_items_array = list_items | strip | split: '<!--@list/split-->'
+  %}
+
+  {% render 'resource-list-styles' %}
+
+  <div
+    class="resource-list force-full-width resource-list__carousel"
+    style="
+      --resource-list-column-gap-desktop: {{ columns_gap }}px;
+      --column-count: {{ columns }};
+      --column-count-mobile: 1;
+      --mobile-card-size: {{ mobile_card_size }};
+    "
+    data-testid="collection-slider-carousel"
+  >
+    {% render 'resource-list-carousel',
+      ref: 'collectionSlider',
+      slides: list_items_array,
+      slide_count: max_items,
+      settings: section.settings,
+      slide_width_max: '450px'
+    %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .collection-slider {
+    --collection-slider-title-offset: 2.75rem;
+  }
+
+  .collection-slider .slideshow-control--shape-square,
+  .collection-slider .slideshow-control--shape-circle {
+    background-color: var(--collection-slider-arrow-bg, var(--color-foreground));
+    color: var(--collection-slider-arrow-color, var(--color-background));
+  }
+
+  .collection-slider .resource-list__carousel slideshow-arrows {
+    inset-block-end: var(--collection-slider-title-offset);
+  }
+
+  .collection-slider--arrows-visible .resource-list__carousel slideshow-arrows .slideshow-control {
+    opacity: 1;
+    position: static;
+    clip: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-slider--arrows-visible .resource-list__carousel slideshow-arrows .slideshow-control {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.collection_slider",
+  "class": "ui-test-collection-slider",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "group"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "spacer"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "t:settings.collection_list"
+    },
+    {
+      "type": "header",
+      "content": "t:content.cards_layout"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:settings.columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_card_size",
+      "label": "t:settings.mobile_columns",
+      "options": [
+        {
+          "value": "60cqw",
+          "label": "t:options.one_number"
+        },
+        {
+          "value": "44cqw",
+          "label": "t:options.two_number"
+        }
+      ],
+      "default": "60cqw"
+    },
+    {
+      "type": "range",
+      "id": "columns_gap",
+      "label": "t:settings.horizontal_gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "t:content.carousel_navigation"
+    },
+    {
+      "type": "select",
+      "id": "icons_style",
+      "label": "t:settings.icon",
+      "options": [
+        {
+          "value": "arrow",
+          "label": "t:options.arrows"
+        },
+        {
+          "value": "chevron",
+          "label": "t:options.chevrons"
+        },
+        {
+          "value": "arrows_large",
+          "label": "t:options.arrows_large"
+        },
+        {
+          "value": "chevron_large",
+          "label": "t:options.chevron_large"
+        },
+        {
+          "value": "none",
+          "label": "t:options.none"
+        }
+      ],
+      "default": "arrow"
+    },
+    {
+      "type": "select",
+      "id": "icons_shape",
+      "label": "t:settings.icon_background",
+      "options": [
+        {
+          "value": "square",
+          "label": "t:options.square"
+        },
+        {
+          "value": "circle",
+          "label": "t:options.circle"
+        },
+        {
+          "value": "none",
+          "label": "t:options.none"
+        }
+      ],
+      "default": "square",
+      "visible_if": "{{ section.settings.icons_style != 'none' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows_always_visible",
+      "label": "t:settings.arrows_always_visible",
+      "default": true,
+      "visible_if": "{{ section.settings.icons_style != 'none' }}"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "t:settings.arrow_color",
+      "placeholder": "t:settings.default",
+      "visible_if": "{{ section.settings.icons_style != 'none' }}"
+    },
+    {
+      "type": "color",
+      "id": "arrow_background",
+      "label": "t:settings.arrow_background",
+      "placeholder": "t:settings.default",
+      "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.icons_shape != 'none' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.section_layout"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.collection_slider",
+      "category": "t:categories.collections",
+      "settings": {
+        "collection_list": [],
+        "columns": 4,
+        "mobile_card_size": "60cqw",
+        "columns_gap": 16,
+        "icons_style": "arrow",
+        "icons_shape": "square",
+        "arrows_always_visible": true,
+        "section_width": "page-width",
+        "gap": 12,
+        "padding-block-start": 36,
+        "padding-block-end": 36
+      },
+      "blocks": {
+        "static-collection-card": {
+          "type": "_collection-card",
+          "name": "t:names.collection_card",
+          "static": true,
+          "settings": {
+            "placement": "below_image",
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "collection_card_gap": 16,
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0
+          },
+          "blocks": {
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "name": "t:names.collection_card_image",
+              "static": true,
+              "settings": {
+                "image_ratio": "portrait",
+                "border_radius": 8
+              }
+            },
+            "collection-title": {
+              "type": "collection-title",
+              "name": "t:names.collection_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "show_arrow": true,
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "loose",
+                "case": "none",
+                "wrap": "pretty",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            }
+          },
+          "block_order": ["collection-title"]
+        }
+      },
+      "block_order": []
+    }
+  ]
+}
+{% endschema %}

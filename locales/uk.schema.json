@@ -246,6 +246,7 @@
     "show_physical_stores_help": "Також показувати розташування, позначені як фізична вітрина, де товар є в наявності, навіть якщо вони не пропонують самовивіз."
   },
   "names": {
+    "collection_slider": "Collection slider",
     "column": "Стовпець",
     "product_title": "Назва товару",
     "custom_liquid": "Спеціальний код Liquid",
@@ -690,6 +691,10 @@
     "below_media": "Під мультимедіа"
   },
   "settings": {
+    "arrow_background": "Arrow background",
+    "arrow_color": "Arrow color",
+    "arrows_always_visible": "Always show arrows",
+    "show_arrow": "Show arrow",
     "accordion": "Акордеон",
     "account": "Акаунт",
     "actions_display_style": "Стиль меню",

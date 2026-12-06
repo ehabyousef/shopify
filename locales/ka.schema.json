@@ -246,6 +246,7 @@
     "show_physical_stores_help": "ასევე ჩამოთვალე ლოკაციები, რომლებიც მონიშნულია, როგორც ფიზიკური ვიტრინა და პროდუქტი მარაგში აქვთ, მაშინაც კი, თუ გატანას არ სთავაზობენ."
   },
   "names": {
+    "collection_slider": "Collection slider",
     "column": "სვეტი",
     "product_title": "პროდუქტის სათაური",
     "custom_liquid": "მორგებული Liquid",
@@ -690,6 +691,10 @@
     "below_media": "მედიის ქვემოთ"
   },
   "settings": {
+    "arrow_background": "Arrow background",
+    "arrow_color": "Arrow color",
+    "arrows_always_visible": "Always show arrows",
+    "show_arrow": "Show arrow",
     "accordion": "აკორდეონი",
     "account": "ანგარიში",
     "actions_display_style": "მენიუს სტილი",

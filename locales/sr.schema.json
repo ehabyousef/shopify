@@ -246,6 +246,7 @@
     "show_physical_stores_help": "Navedite i lokacije označene kao fizički izlog koje imaju proizvod na zalihama, čak i kada ne nude preuzimanje."
   },
   "names": {
+    "collection_slider": "Collection slider",
     "column": "Kolona",
     "product_title": "Naziv proizvoda",
     "custom_liquid": "Prilagođeni Liquid",
@@ -690,6 +691,10 @@
     "below_media": "Ispod medija"
   },
   "settings": {
+    "arrow_background": "Arrow background",
+    "arrow_color": "Arrow color",
+    "arrows_always_visible": "Always show arrows",
+    "show_arrow": "Show arrow",
     "accordion": "Harmonika",
     "account": "Nalog",
     "actions_display_style": "Stil menija",

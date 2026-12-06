@@ -1,13 +1,50 @@
 
 
-{% if closest.collection == blank %}
-  {% assign text = 'placeholders.collection_title' | t %}
-  {% assign collection_title = '<p>' | append: text | append: '</p>' %}
-  {% render 'text', fallback_text: collection_title, block: block %}
-{% elsif closest.collection != blank %}
-  {% assign collection_title = '<p>' | append: closest.collection.title | append: '</p>' %}
-  {% render 'text', fallback_text: collection_title, block: block %}
-{% endif %}
+{% liquid
+  if closest.collection == blank
+    assign title_text = 'placeholders.collection_title' | t
+  else
+    assign title_text = closest.collection.title | escape
+  endif
+
+  capture collection_title
+    echo '<p>'
+    echo title_text
+    if block.settings.show_arrow
+      echo ' <span class="collection-title__arrow" aria-hidden="true">&rarr;</span>'
+    endif
+    echo '</p>'
+  endcapture
+
+  render 'text', fallback_text: collection_title, block: block
+%}
+
+{% stylesheet %}
+  .collection-title__arrow {
+    display: inline-block;
+    transition: transform var(--animation-speed) var(--animation-easing);
+  }
+
+  [dir='rtl'] .collection-title__arrow {
+    scale: -1 1;
+  }
+
+  @media (hover: hover) {
+    .collection-card:has(.collection-card__link:is(:hover, :focus-visible)) .collection-title__arrow {
+      transform: translateX(0.25em);
+    }
+
+    [dir='rtl'] .collection-card:has(.collection-card__link:is(:hover, :focus-visible)) .collection-title__arrow {
+      transform: translateX(-0.25em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-title__arrow {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -64,6 +101,12 @@
       "label": "t:settings.alignment",
       "default": "left",
       "visible_if": "{{ block.settings.width == '100%' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "t:settings.show_arrow",
+      "default": false
     },
     {
       "type": "header",

@@ -71,6 +71,10 @@
   endif
 %}
 
+{% if section.settings.slide_height == 'full-screen' %}
+  {% render 'measure-header-heights', only_when_first_section: true %}
+{% endif %}
+
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
@@ -94,7 +98,26 @@
 </div>
 
 {% stylesheet %}
+  #header-group:has(> .header-section > #header-component) ~ * .shopify-section:first-child .slideshow-section {
+    --slideshow-height-offset: var(--header-group-height, 0px);
+  }
+
   .slideshow-section {
+    .slideshow--content-on-media slideshow-slide {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slideshow--content-on-media slideshow-slide > .slide__content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slideshow--content-on-media slideshow-slide > .slide__content > .group-block-content {
+      flex: 1;
+    }
+
     slideshow-arrows .slideshow-control:first-of-type {
       margin-inline-start: var(--padding-xs);
     }
@@ -275,6 +298,10 @@
         {
           "value": "large",
           "label": "t:options.large"
+        },
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
         }
       ],
       "default": "medium",
