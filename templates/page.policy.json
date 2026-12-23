@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "policy": {
+      "type": "policy-page",
+      "settings": {
+        "eyebrow": "Customer Care",
+        "header_alignment": "center",
+        "last_updated": "",
+        "show_support_card": true,
+        "support_heading": "Need help with your order?",
+        "support_text": "Our customer care team is happy to assist with sizing, shipping, or returns.",
+        "support_link_label": "Contact us",
+        "support_link": "shopify://pages/contact",
+        "padding-block-start": 56,
+        "padding-block-end": 80
+      }
+    }
+  },
+  "order": [
+    "policy"
+  ]
+}

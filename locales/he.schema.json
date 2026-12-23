@@ -30,6 +30,7 @@
     "text": "טקסט"
   },
   "content": {
+    "support_card": "Support card",
     "visible_if_collection_has_more_products": "גלוי אם באוסף יש יותר מוצרים ממה שמוצג",
     "advanced": "מתקדם",
     "appearance": "מראה",
@@ -246,6 +247,8 @@
     "show_physical_stores_help": "הצג גם מיקומים המסומנים כחזית חנות פיזית שהמוצר זמין בהם במלאי, גם כאשר הם לא מציעים איסוף."
   },
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "column": "עמודה",
     "product_title": "כותרת מוצר",
@@ -409,6 +412,7 @@
     "comparison_slider": "מחוון השוואה"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "above_carousel": "מעל הקרוסלה",
     "accent": "הדגשה",
     "all": "הכול",
@@ -691,6 +695,13 @@
     "direction_top_start": "למעלה, התחלה"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",

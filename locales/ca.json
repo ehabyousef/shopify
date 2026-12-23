@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "whatsapp": "Chat with us on WhatsApp",
     "account": "Compte",
     "active_filters": "Filtres actius:",
     "cart": "Carretó",

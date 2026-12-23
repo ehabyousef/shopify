@@ -30,6 +30,7 @@
     "text": "نص"
   },
   "content": {
+    "support_card": "Support card",
     "visible_if_collection_has_more_products": "مرئي إذا كانت المجموعة تحتوي على منتجات أكثر من المعروضة",
     "advanced": "متقدم",
     "appearance": "المظهر",
@@ -246,6 +247,8 @@
     "show_physical_stores_help": "إدراج المواقع المحددة كواجهة متجر فعلية والتي يتوفر فيها المنتج في المخزون أيضًا، حتى عندما لا توفر استلام الطلب."
   },
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "column": "عمود",
     "product_title": "عنوان المنتج",
@@ -409,6 +412,7 @@
     "comparison_slider": "شريط تمرير المقارنة"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "above_carousel": "أعلى العرض الدائري",
     "accent": "تمييز",
     "all": "الكل",
@@ -691,6 +695,13 @@
     "below_media": "أسفل الوسائط"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",

@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "whatsapp": "Chat with us on WhatsApp",
     "account": "Nalog",
     "active_filters": "Aktivni filteri:",
     "cart": "Korpa",

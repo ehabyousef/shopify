@@ -1,0 +1,146 @@
+{% doc %}
+  Renders a compact language (and optional country) selector inside the footer utilities bar.
+  Reads its configuration directly from `block.settings`.
+
+  @example
+  {% content_for 'block', type: 'footer-localization', id: 'footer-localization' %}
+{% enddoc %}
+
+{% assign block_settings = block.settings %}
+
+<div
+  class="footer-utilities__localization custom-typography{% if block_settings.case == 'uppercase' %} uppercase{% endif %}"
+  style="
+    --font-size: {{ block_settings.font_size }};
+    {% if block_settings.text_color != blank %}--color-utilities: {{ block_settings.text_color }}; --color-foreground: {{ block_settings.text_color }};{% endif %}
+  "
+  {{ block.shopify_attributes }}
+>
+  {% render 'localization-form',
+    show_country: block_settings.show_country,
+    show_language: block_settings.show_language,
+    form_id: block.id,
+    localization_style: 'footer'
+  %}
+</div>
+
+{% stylesheet %}
+  .footer-utilities__localization {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--font-size, 0.75rem);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-utilities__localization .localization-form {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+  }
+
+  .footer-utilities__localization .language-selector {
+    padding: 0;
+    min-height: auto;
+    border: none;
+    background: transparent;
+  }
+
+  .footer-utilities__localization .localization-form__select {
+    color: var(--color-utilities, var(--color-foreground-muted));
+    background: transparent;
+    font-size: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    padding-block: var(--padding-2xs);
+    padding-inline: 0 var(--padding-lg);
+    min-height: var(--minimum-touch-target);
+    cursor: pointer;
+  }
+
+  .footer-utilities__localization .localization-form__select option {
+    color: #111111;
+    background-color: #ffffff;
+  }
+
+  .footer-utilities__localization .icon-caret {
+    color: var(--color-utilities, var(--color-foreground-muted));
+    inset-inline-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:content.localization",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_language",
+      "label": "t:settings.language_selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country",
+      "label": "t:settings.country_selector",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:content.typography"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "t:settings.size",
+      "options": [
+        {
+          "value": "0.625rem",
+          "label": "10px"
+        },
+        {
+          "value": "0.75rem",
+          "label": "12px"
+        },
+        {
+          "value": "0.875rem",
+          "label": "14px"
+        },
+        {
+          "value": "1rem",
+          "label": "16px"
+        }
+      ],
+      "default": "0.75rem"
+    },
+    {
+      "type": "select",
+      "id": "case",
+      "label": "t:settings.case",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "uppercase"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:content.localization",
+      "category": "t:categories.footer"
+    }
+  ]
+}
+{% endschema %}

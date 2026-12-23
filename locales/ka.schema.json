@@ -30,6 +30,7 @@
     "text": "ტექსტი"
   },
   "content": {
+    "support_card": "Support card",
     "visible_if_collection_has_more_products": "ხილვადია, თუ კოლექციას ნაჩვენებზე მეტი პროდუქტი აქვს",
     "advanced": "გაფართოებული",
     "appearance": "იერსახე",
@@ -246,6 +247,8 @@
     "show_physical_stores_help": "ასევე ჩამოთვალე ლოკაციები, რომლებიც მონიშნულია, როგორც ფიზიკური ვიტრინა და პროდუქტი მარაგში აქვთ, მაშინაც კი, თუ გატანას არ სთავაზობენ."
   },
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "column": "სვეტი",
     "product_title": "პროდუქტის სათაური",
@@ -409,6 +412,7 @@
     "comparison_slider": "შედარების სლაიდერი"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "above_carousel": "კარუსელის ზემოთ",
     "accent": "აქცენტი",
     "all": "ყველა",
@@ -691,6 +695,13 @@
     "below_media": "მედიის ქვემოთ"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",

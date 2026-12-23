@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "404": "404",
     "custom_section": "사용자 지정 섹션",
@@ -172,6 +174,13 @@
     "disclosures": "고지 사항"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",
@@ -593,6 +602,7 @@
     "show_physical_stores": "실제 스토어 표시"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "apple": "Apple",
     "arrow": "화살표",
     "banana": "바나나",
@@ -875,6 +885,7 @@
     "direction_top_start": "왼쪽 상단"
   },
   "content": {
+    "support_card": "Support card",
     "background_video": "배경 비디오",
     "describe_the_video_for": "스크린리더를 사용하는 고객에게 슬라이드 쇼를 설명합니다. [자세히 알아보기](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
     "width_is_automatically_optimized": "너비는 모바일에 맞게 자동으로 최적화됩니다.",

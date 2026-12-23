@@ -1,0 +1,333 @@
+{% comment %}
+  Section contract: Policy page.
+  Shared editorial layout for store policy pages (Shipping, Privacy, Terms, Return & Exchange).
+  Renders page.title, optional eyebrow / last-updated metadata, readable page.content,
+  optional extra blocks, and an optional customer-care support card.
+  @example
+  Assign the `policy` template (templates/page.policy.json) to each policy page in Shopify Admin.
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  assign header_align = section.settings.header_alignment | default: 'center'
+%}
+
+<div
+  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+></div>
+
+<div
+  class="
+    section
+    section--page-width
+    policy-page
+    spacing-style
+    {% if section.settings.background_color != blank %}color-custom-{{ section.id }}{% endif %}
+  "
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="policy-page__inner">
+    <header class="policy-page__header policy-page__header--{{ header_align }}">
+      {% if section.settings.eyebrow != blank %}
+        <p class="policy-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h1 class="policy-page__title">{{ page.title }}</h1>
+      {% if section.settings.last_updated != blank %}
+        <p class="policy-page__meta">{{ section.settings.last_updated | escape }}</p>
+      {% endif %}
+    </header>
+
+    {% if page.content != blank %}
+      <div class="policy-page__body rte">
+        {{ page.content }}
+      </div>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="policy-page__blocks">
+        {% content_for 'blocks' %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_support_card %}
+      <aside class="policy-page__support">
+        <div class="policy-page__support-content">
+          {% if section.settings.support_heading != blank %}
+            <h2 class="policy-page__support-heading">{{ section.settings.support_heading | escape }}</h2>
+          {% endif %}
+          {% if section.settings.support_text != blank %}
+            <p class="policy-page__support-text">{{ section.settings.support_text | escape }}</p>
+          {% endif %}
+        </div>
+        {% if section.settings.support_link != blank and section.settings.support_link_label != blank %}
+          <a href="{{ section.settings.support_link }}" class="button button-secondary policy-page__support-link">
+            {{ section.settings.support_link_label | escape }}
+          </a>
+        {% endif %}
+      </aside>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .policy-page__inner {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .policy-page__header {
+    padding-block-end: var(--padding-2xl);
+    margin-block-end: var(--padding-2xl);
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .policy-page__header--center {
+    text-align: center;
+  }
+
+  .policy-page__header--start {
+    text-align: start;
+  }
+
+  .policy-page__eyebrow {
+    margin-block: 0 var(--padding-xs);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-60));
+  }
+
+  .policy-page__title {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .policy-page__meta {
+    margin-block: var(--padding-sm) 0;
+    font-size: 0.875rem;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-60));
+  }
+
+  .policy-page__body {
+    line-height: 1.75;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
+    overflow-wrap: anywhere;
+  }
+
+  .policy-page__body h2 {
+    margin-block: var(--padding-2xl) var(--padding-sm);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--color-foreground);
+  }
+
+  .policy-page__body h3 {
+    margin-block: var(--padding-xl) var(--padding-xs);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    color: var(--color-foreground);
+  }
+
+  .policy-page__body p {
+    margin-block: 0 var(--padding-md);
+  }
+
+  .policy-page__body ul,
+  .policy-page__body ol {
+    margin-block: 0 var(--padding-md);
+    padding-inline-start: 1.35em;
+  }
+
+  .policy-page__body li + li {
+    margin-block-start: var(--padding-2xs);
+  }
+
+  .policy-page__body table {
+    width: 100%;
+    margin-block: var(--padding-lg);
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .policy-page__body th,
+  .policy-page__body td {
+    padding-block: var(--padding-sm);
+    padding-inline: var(--padding-md);
+    text-align: start;
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .policy-page__blocks {
+    margin-block-start: var(--padding-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+  }
+
+  .policy-page__support {
+    margin-block-start: var(--padding-3xl);
+    padding: var(--padding-xl);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    align-items: flex-start;
+
+    @media screen and (min-width: 750px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .policy-page__support-heading {
+    margin: 0 0 var(--padding-2xs);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .policy-page__support-text {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .policy-page__support-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.policy_page",
+  "class": "section-wrapper",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_divider"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.eyebrow",
+      "default": "Customer Care"
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:options.direction_center"
+        },
+        {
+          "value": "start",
+          "label": "t:options.direction_start"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "last_updated",
+      "label": "t:settings.last_updated"
+    },
+    {
+      "type": "header",
+      "content": "t:content.support_card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_support_card",
+      "label": "t:settings.show_support_card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "t:settings.heading",
+      "default": "Need help with your order?",
+      "visible_if": "{{ section.settings.show_support_card }}"
+    },
+    {
+      "type": "text",
+      "id": "support_text",
+      "label": "t:settings.text",
+      "default": "Our customer care team is happy to assist with sizing, shipping, or returns.",
+      "visible_if": "{{ section.settings.show_support_card }}"
+    },
+    {
+      "type": "text",
+      "id": "support_link_label",
+      "label": "t:settings.label",
+      "default": "Contact us",
+      "visible_if": "{{ section.settings.show_support_card }}"
+    },
+    {
+      "type": "url",
+      "id": "support_link",
+      "label": "t:settings.link",
+      "visible_if": "{{ section.settings.show_support_card }}"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.policy_page"
+    }
+  ]
+}
+{% endschema %}

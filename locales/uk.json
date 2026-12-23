@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "whatsapp": "Chat with us on WhatsApp",
     "account": "Обліковий запис",
     "active_filters": "Активні фільтри:",
     "cart": "Кошик",

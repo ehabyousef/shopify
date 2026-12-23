@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "404": "404",
     "custom_section": "Özel bölüm",
@@ -172,6 +174,13 @@
     "disclosures": "Bildirimler"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",
@@ -593,6 +602,7 @@
     "show_physical_stores": "Fiziksel mağazaları göster"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "apple": "Apple",
     "arrow": "Ok",
     "banana": "Muz",
@@ -875,6 +885,7 @@
     "input_field": "Giriş alanı"
   },
   "content": {
+    "support_card": "Support card",
     "background_video": "Arka plan videosu",
     "describe_the_video_for": "Ekran okuyucu kullanan müşteriler için videoyu açıklayın. [Daha fazla bilgi edinin](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
     "width_is_automatically_optimized": "Genişlik, mobil cihazlar için otomatik olarak optimize edilir.",

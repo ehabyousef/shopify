@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "404": "404",
     "custom_section": "Sekcja niestandardowa",
@@ -172,6 +174,13 @@
     "disclosures": "Informacje prawne"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",
@@ -593,6 +602,7 @@
     "show_physical_stores": "Pokaż sklepy fizyczne"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "apple": "Apple",
     "arrow": "Strzałka",
     "banana": "Banan",
@@ -875,6 +885,7 @@
     "direction_top_start": "Góra po lewej"
   },
   "content": {
+    "support_card": "Support card",
     "background_video": "Wideo w tle",
     "describe_the_video_for": "Opisz film dla klientów korzystających z czytników ekranu. [Dowiedz się więcej](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
     "width_is_automatically_optimized": "Szerokość jest automatycznie optymalizowana pod kątem urządzeń mobilnych.",

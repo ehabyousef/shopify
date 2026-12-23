@@ -9,6 +9,7 @@
  */
 {
   "accessibility": {
+    "whatsapp": "Chat with us on WhatsApp",
     "account": "Konto",
     "active_filters": "Aktiivsed filtrid:",
     "cart": "Ostukorv",

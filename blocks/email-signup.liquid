@@ -40,6 +40,9 @@
       if block_settings.display_type == 'arrow'
         assign input_group_classes = input_group_classes | append: ' email-signup__input-group--arrow'
       endif
+      if block_settings.stack_button and block_settings.integrated_button == false and block_settings.border_style != 'underline' and block_settings.display_type == 'text'
+        assign input_group_classes = input_group_classes | append: ' email-signup__input-group--stacked'
+      endif
     -%}
 
     <div
@@ -175,6 +178,22 @@
     ) {
     @media screen and (max-width: 749px) {
       flex-direction: column;
+    }
+  }
+
+  .email-signup__input-group--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-md);
+
+    .email-signup__input {
+      width: 100%;
+      flex: none;
+    }
+
+    .email-signup__button {
+      align-self: flex-start;
+      min-width: 120px;
     }
   }
 
@@ -728,6 +747,13 @@
       "label": "t:settings.integrated_button",
       "default": false,
       "visible_if": "{{ block.settings.border_style != \"underline\" }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_button",
+      "label": "t:settings.stack_button",
+      "default": false,
+      "visible_if": "{{ block.settings.border_style != \"underline\" and block.settings.display_type == \"text\" and block.settings.integrated_button == false }}"
     },
     {
       "type": "select",

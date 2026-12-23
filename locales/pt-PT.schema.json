@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "404": "404",
     "colors": "Paleta de cores",
@@ -172,6 +174,13 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",
@@ -593,6 +602,7 @@
     "show_physical_stores": "Mostrar lojas físicas"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "apple": "Maçã",
     "arrow": "Seta",
     "auto": "Automático",
@@ -875,6 +885,7 @@
     "direction_top_start": "Superior esquerdo"
   },
   "content": {
+    "support_card": "Support card",
     "advanced": "Avançado",
     "background_image": "Imagem de fundo",
     "background_video": "Vídeo de fundo",

@@ -9,6 +9,8 @@
  */
 {
   "names": {
+    "policy_page": "Policy page",
+    "whatsapp": "WhatsApp",
     "collection_slider": "Collection slider",
     "404": "404",
     "colors": "カラーパレット",
@@ -172,6 +174,13 @@
     "disclosures": "開示情報"
   },
   "settings": {
+    "country_selector": "Country/region selector",
+    "eyebrow": "Eyebrow",
+    "floating_whatsapp_enabled": "Show floating WhatsApp button",
+    "floating_whatsapp_url": "WhatsApp link",
+    "last_updated": "Last updated",
+    "show_support_card": "Show support card",
+    "stack_button": "Stack button below input",
     "arrow_background": "Arrow background",
     "arrow_color": "Arrow color",
     "arrows_always_visible": "Always show arrows",
@@ -593,6 +602,7 @@
     "show_physical_stores": "実店舗を表示"
   },
   "options": {
+    "whatsapp": "WhatsApp",
     "apple": "Apple",
     "arrow": "矢印",
     "auto": "自動",
@@ -875,6 +885,7 @@
     "input_field": "入力フィールド"
   },
   "content": {
+    "support_card": "Support card",
     "advanced": "高度な設定",
     "background_image": "背景画像",
     "background_video": "背景動画",
